@@ -9,7 +9,8 @@ import {
   YAxis
 } from 'recharts';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const API_ORIGIN = (import.meta.env.VITE_API_ORIGIN || 'http://localhost:4000').replace(/\/$/, '');
+const API = `${API_ORIGIN}/api`;
 const SLOTS = ['Morning (fasting)', 'After breakfast', 'After lunch', 'After dinner'];
 const today = () => new Date().toLocaleDateString('en-CA');
 const pretty = (date) => new Date(`${String(date).slice(0, 10)}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });

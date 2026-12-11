@@ -66,9 +66,15 @@ Node.js 20 or newer, npm, and PostgreSQL 14 or newer. You can run PostgreSQL wit
 
 ## Environment variables
 
-The backend reads `PORT`, `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_URL` from `backend/.env`. The frontend reads `VITE_API_URL` at build time; its default is `http://localhost:4000/api`. Change it in `frontend/.env` only if the API uses a different address.
+The backend reads `PORT`, `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_URL` from `backend/.env`. The frontend reads `VITE_API_ORIGIN` at build time; its default is `http://localhost:4000`. Change it in `frontend/.env` only if the API uses a different address.
 
 `.env.example` contains development defaults and a placeholder secret only. Never commit `backend/.env` or a real secret.
+
+## Deploy on Render
+
+The root `render.yaml` Blueprint defines a static frontend, an Express API, and a PostgreSQL database. The API initializes the database schema on startup. To deploy, sign in to Render, choose **New → Blueprint**, connect this GitHub repository, and apply the Blueprint. Render supplies the service URLs, database connection string, and a generated JWT secret through environment variables.
+
+The Blueprint uses free resources for an assessment demo. Free API services can sleep when idle, and Render's free PostgreSQL database expires after 30 days. Do not store real patient data in this demo deployment; use test data only. See [Render's free instance limitations](https://render.com/docs/free).
 
 ## Tests and production build
 
