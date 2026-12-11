@@ -54,7 +54,7 @@ Node.js 20 or newer, npm, and PostgreSQL 14 or newer. You can run PostgreSQL wit
    npm run seed --prefix backend
    ```
 
-   Demo login: `demo@sweety.app` / `SweetyDemo123!`.
+   Demo logins: `demo01@sweety.app` through `demo10@sweety.app`; all use `SweetyDemo123!`. Each demo account has fictional readings for today, the current month, and the previous month.
 
 5. Start the frontend and API together from the project root:
 
@@ -72,9 +72,9 @@ The backend reads `PORT`, `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_URL` from `b
 
 ## Deploy on Render
 
-The root `render.yaml` Blueprint defines a static frontend, an Express API, and a PostgreSQL database. The API initializes the database schema on startup. To deploy, sign in to Render, choose **New → Blueprint**, connect this GitHub repository, and apply the Blueprint. Render supplies the service URLs, database connection string, and a generated JWT secret through environment variables.
+The root `render.yaml` Blueprint defines a static frontend, an Express API, and a PostgreSQL database. The API initializes the database schema and demo accounts on startup. To deploy, sign in to Render, choose **New → Blueprint**, connect this GitHub repository, and apply the Blueprint. Render supplies the service URLs, database connection string, and a generated JWT secret through environment variables.
 
-The Blueprint uses free resources for an assessment demo. Free API services can sleep when idle, and Render's free PostgreSQL database expires after 30 days. Do not store real patient data in this demo deployment; use test data only. See [Render's free instance limitations](https://render.com/docs/free).
+The Blueprint uses free resources for an assessment demo. Free API services can sleep when idle, and Render's free PostgreSQL database expires after 30 days. The seeded accounts and readings are fictional test data. Do not store real patient data in this demo deployment. See [Render's free instance limitations](https://render.com/docs/free).
 
 ## Tests and production build
 
